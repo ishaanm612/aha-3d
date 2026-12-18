@@ -47,6 +47,7 @@ precedence. When editing a policy, update conflicting entrypoints in the same ch
 | Recipes, immutable snapshots, stage resume | [Pipeline](PIPELINE.md) |
 | Workbench / EEVEE previews and explicit Cycles quality | [Rendering](RENDERING.md) |
 | Wait for rendering and review completed outputs | [Render execution](RENDER_EXECUTION.md) |
+| Hands-free OpenRouter critique + repair loop | [Hands-free loop](HANDSFREE.md) |
 | Motion guidance and approximation limits | [Motion controls](MOTION_CONTROLS.md) |
 | Reusable furniture/material discovery | [Assets](../assets/README.md) |
 | Seeded PBR textures and material comparison | [Procedural materials](PROCEDURAL_MATERIALS.md) |

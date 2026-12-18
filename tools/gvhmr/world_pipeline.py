@@ -281,7 +281,8 @@ def stage(a):
         subprocess.run([sys.executable, str(upstream / 'experiments/postopt_ab/run_pi3x_dense.py'),
                         '--video', ins['video'], '--upstream', p['pi3'], '--checkpoint', ins['checkpoint'],
                         '--reference-tracks', str(Path(ins['bodies']) / 'camera_adapter/camera_tracks.npz'),
-                        '--out', str(a.out / 'camera_tracks_dense.npz')], check=True)
+                        '--out', str(a.out / 'camera_tracks_dense.npz'),
+                        '--pixel-limit', '160000'], check=True)
     elif a.kind == 'adapt':
         post.adapt(argparse.Namespace(upstream=upstream, out=a.out),
                    dict(gvhmr_run=ins['bodies'], camera_tracks=ins['camera'], smplx_model=ins['model'], actor_id=p['actor_id'],

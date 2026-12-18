@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "scene": "fencing",
+  "claimed_paths": [
+    "deliveries/fencing",
+    "references/fencing",
+    "runs/fencing",
+    "scenes/fencing",
+    "tasks/fencing-reconstruction"
+  ],
+  "max_iters": 8,
+  "max_tool_calls_per_iter": 24,
+  "timeout_sec": 600,
+  "orchestrator_model": "deepseek/deepseek-v3.2",
+  "critique_model": "moonshotai/kimi-k3",
+  "still_frames": [1, 199, 398, 596, 794],
+  "still_glob": "overview_*.png",
+  "critique_prompt": null,
+  "skip_baseline": false,
+  "pipeline": {
+    "enabled": false,
+    "skip_if_stills_exist": true,
+    "propose_boxes": false,
+    "actor_ids": ["foconi", "massialas"],
+    "keyframe_timestamps_sec": [0.0, 6.6, 13.2],
+    "max_tool_calls": 24
+  },
+  "baseline": {
+    "kind": "fencing_assemble_stills",
+    "assemble_script": "runs/fencing/_tools/assemble_fencing_scene.py",
+    "room": "scenes/fencing/blender/piste_room.blend",
+    "foconi": "runs/fencing/bodies/export-20260408-foconi/delivery_v5/smplx_params.npz",
+    "massialas": "runs/fencing/bodies/export-20260408-massialas/delivery_v5/smplx_params.npz",
+    "out_blend": "deliveries/fencing/fencing_assembled.blend",
+    "stills_dir": "deliveries/fencing/stills",
+    "cameras": "runs/fencing/room/room_cameras.npz"
+  },
+  "allowlist": {
+    "cmd_prefixes": [
+      ["python3", "tools/"],
+      ["python3", "runs/fencing/_tools/"],
+      ["blender", "-b"],
+      ["ffmpeg"],
+      ["ffprobe"],
+      ["python3", "tools/task_claim.py", "list"]
+    ],
+    "write_roots": [
+      "deliveries/fencing",
+      "references/fencing",
+      "runs/fencing",
+      "scenes/fencing",
+      "tasks/fencing-reconstruction"
+    ]
+  }
+}
